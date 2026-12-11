@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09070a">
+  <title>The Cruel King &amp; The Enemy Princess</title>
+  <style>
+    :root {
+      --ink: #09070a;
+      --panel: #171016;
+      --gold: #eab77e;
+      --rose: #ff8b9f;
+      --text: #ddcdcb;
+      --line: #44202c;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.85;
+    }
+
+    #progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      height: 6px;
+      width: 0;
+      background: linear-gradient(90deg, #4e0a17, #836733);
+      z-index: 1000;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      background:
+        linear-gradient(rgba(27, 16, 27, .35), rgba(5, 3, 5, .95)),
+        radial-gradient(circle at 50% 35%, #8b5b73 0, #31202c 20%, #09070a 65%);
+    }
+
+    .hero-content { animation: appear 1.8s ease both; }
+
+    .hero h1 {
+      margin: 0;
+      color: #f3c6a0;
+      font-size: clamp(38px, 7vw, 75px);
+      line-height: 1.18;
+      text-shadow: 0 0 30px #49111b;
+    }
+
+    .hero p {
+      margin: 25px 0;
+      color: #e8c8c2;
+      font-size: 19px;
+      letter-spacing: 3px;
+    }
+
+    .hero button, .controls button {
+      border: 1px solid #f0c783;
+      border-radius: 30px;
+      color: #fff;
+      background: linear-gradient(135deg, #581021, #c08a46);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .hero button {
+      padding: 15px 35px;
+      font-size: 16px;
+      transition: .4s;
+    }
+
+    .hero button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px #2e090f;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 17px;
+      background: rgba(13, 8, 12, .96);
+      border-bottom: 1px solid #4e1522;
+      backdrop-filter: blur(12px);
+    }
+
+    nav a {
+      color: #e7c8a2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: #813b45; }
+
+    .story {
+      max-width: 1050px;
+      margin: 50px auto;
+      padding: 35px;
+      background: linear-gradient(145deg, #171016, #0d090d);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 0 50px rgba(120, 15, 40, .18);
+    }
+
+    .chapter {
+      padding: 35px 0;
+      border-bottom: 1px solid #40202a;
+    }
+
+    h2 {
+      margin: 25px 0 35px;
+      color: var(--gold);
+      text-align: center;
+      font-size: clamp(23px, 4vw, 34px);
+      text-shadow: 0 0 15px #692039;
+    }
+
+    h3 { color: #ff8298; margin-top: 30px; }
+    p { margin: 19px 0; font-size: 17px; }
+
+    mark {
+      background: #72172d;
+      color: #fff;
+      padding: 4px 7px;
+      border-radius: 4px;
+    }
+
+    .scene {
+      text-align: center;
+      font-style: italic;
+      color: #c69ba5;
+      margin: 30px 0;
+    }
+
+    .king { color: var(--rose); font-weight: bold; }
+    .princess { color: #f3c9d6; font-weight: bold; }
+
+    .dialogue {
+      margin: 30px 0;
+      padding: 23px;
+      background: linear-gradient(120deg, #28101a, #160b12);
+      border-left: 4px solid #bd344d;
+      border-radius: 8px;
+      box-shadow: 0 5px 25px #000;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 50px 0;
+    }
+
+    .controls button {
+      padding: 13px 25px;
+      background: #74172e;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .controls button:hover {
+      background: #ae2846;
+      box-shadow: 0 0 20px #9b1837;
+    }
+
+    .ending {
+      text-align: center;
+      color: #f0c38b;
+      font-size: 26px;
+      margin: 60px 0;
+    }
+
+    footer {
+      text-align: center;
+      background: #100a0e;
+      padding: 40px 15px;
+      border-top: 1px solid #642338;
+      color: #b99a9c;
+    }
+
+    @media (max-width: 650px) {
+      .story { margin: 20px 10px; padding: 20px; }
+      nav { gap: 12px; }
+      p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>THE CRUEL KING<br>&amp;<br>THE ENEMY PRINCESS</h1>
+      <p>A TALE OF LOVE, BETRAYAL &amp; DESTINY</p>
+      <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">ENTER THE KINGDOM</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#ch1">Chapter 01</a>
+    <a href="#ch2">Chapter 02</a>
+    <a href="#ch3">Chapter 03</a>
+    <a href="#ch4">Chapter 04</a>
+    <a href="#ch5">Chapter 05</a>
+    <a href="#ch6">Chapter 06</a>
+    <a href="#ch7">Chapter 07</a>
+    <a href="#ch8">Chapter 08</a>
+    <a href="#ch9">Chapter 09</a>
+  </nav>
+
+  <main class="story" id="story">
+    <section class="chapter" id="ch1">
+      <h2>CHAPTER 01: A DANGEROUS BEGINNING</h2>
+      <p>Once upon a time, there lived a king feared throughout the world. His name was <b>Luxow</b>. He was powerful, merciless and cruel. Nobody dared to stand against him.</p>
+      <p>One day, a beautiful girl entered his palace as a servant. Her name was <b>Meme</b>. But there was a secret hidden behind her innocent face.</p>
+      <p><mark>She was the princess of the king's greatest enemy kingdom!</mark></p>
+      <p>She had entered the palace with only one mission: to kill King Luxow and destroy his empire. But destiny had other plans.</p>
+      <p>The cruel king fell for her at first sight.</p>
+    </section>
+
+    <section class="chapter" id="ch2">
+      <h2>CHAPTER 02: THE FIRST ENCOUNTER</h2>
+      <p>One beautiful morning, Meme entered the king's chamber with his breakfast.</p>
+      <div class="dialogue">
+        <p><span class="princess">Meme:</span> Your Highness, your breakfast is ready.</p>
+        <p><span class="king">Luxow:</span> Thank you. What's your name?</p>
+        <p><span class="princess">Meme:</span> My name is Meme, Your Highness.</p>
+        <p><span class="king">Luxow:</span> Meme... What a cute name.</p>
+        <p><span class="king">Luxow:</span> Don't be afraid of me. You can go and rest.</p>
+      </div>
+      <p>Meme left the chamber, hiding her real intentions.</p>
+      <mark>"Just wait, King Luxow. One day, your trust will become your weakness."</mark>
+    </section>
+
+    <section class="chapter" id="ch3">
+      <h2>CHAPTER 03: THE ROYAL MISSION</h2>
+      <p>A few weeks passed. Luxow started finding excuses to see Meme every day. One morning, an urgent message arrived. The enemy kingdom had attacked his borders.</p>
+      <div class="dialogue">
+        <p><span class="king">Luxow:</span> Prepare my horse and gather the army.</p>
+        <p><span class="princess">Meme:</span> Your Highness, I want to be with you. Can I accompany you?</p>
+        <p><span class="king">Luxow:</span> You? On a battlefield?</p>
+        <p><span class="princess">Meme:</span> I promise I won't cause any trouble.</p>
+        <p><span class="king">Luxow:</span> Alright. But stay close to me.</p>
+        <p><span class="king">Luxow:</span> And when we're alone, call me Luxow.</p>
+      </div>
+      <p>Meme smiled. She had finally received the opportunity she had been waiting for.</p>
+    </section>
+
+    <section class="chapter" id="ch4">
+      <h2>CHAPTER 04: THREE ATTEMPTS &amp; ONE HEART</h2>
+      <p>The army reached the battlefield after two days. Meme secretly planned to kill the king.</p>
+      <h3>Attempt Number One</h3>
+      <p>She loosened the strap of his horse's saddle, but a soldier noticed it and fixed it.</p>
+      <h3>Attempt Number Two</h3>
+      <p>She secretly put a sleeping potion in his wine, but Luxow received an urgent message and left.</p>
+      <h3>Attempt Number Three</h3>
+      <p>During the battle, Meme raised her dagger behind Luxow. But an enemy soldier appeared behind her. Luxow noticed the danger and saved her.</p>
+      <p>The man she had tried to kill three times had just saved her life. Something inside Meme was beginning to change.</p>
+    </section>
+
+    <section class="chapter" id="ch5">
+      <h2>CHAPTER 05: THE KING WHO BECAME A SHIELD</h2>
+      <p>Suddenly, the enemy army launched a surprise attack. Luxow noticed Meme surrounded by enemy soldiers. Without thinking twice, he rushed towards her.</p>
+      <div class="dialogue">
+        <p><span class="princess">Meme:</span> Luxow! Behind you!</p>
+        <p><span class="king">Luxow:</span> Stay behind me!</p>
+        <p><span class="king">Luxow:</span> I won't let anyone touch you.</p>
+      </div>
+      <p>An enemy soldier stabbed Luxow in the back. He continued fighting, but eventually collapsed.</p>
+      <p>Meme held him in her arms. The man she wanted dead was now bleeding because he had protected her.</p>
+    </section>
+
+    <section class="chapter" id="ch6">
+      <h2>CHAPTER 06: THREE DAYS WITHOUT HIM</h2>
+      <p>The royal physician declared Luxow's condition critical. Meme refused to leave his room. She sat beside his bed, holding his hand.</p>
+      <div class="dialogue">
+        <p><span class="princess">Meme:</span> Luxow... please wake up. I came here to destroy you. I came here to kill you. I even tried to take your life three times.</p>
+        <p>But somewhere along the way, I lost my heart to you. I was supposed to be your enemy. But now I can't imagine my life without you.</p>
+        <p>I love you... I really, truly love you. Please wake up.</p>
+      </div>
+      <p>On the third morning, Luxow finally opened his eyes.</p>
+    </section>
+
+    <section class="chapter" id="ch7">
+      <h2>CHAPTER 07: THE FIRST FACE HE SAW</h2>
+      <p>Luxow slowly opened his eyes. The first person he saw was Meme, sleeping beside his bed.</p>
+      <div class="dialogue">
+        <p><span class="king">Luxow:</span> Meme...</p>
+        <p><span class="princess">Meme:</span> L-Luxow...?</p>
+        <p><span class="king">Luxow:</span> Good morning, sleepy girl.</p>
+        <p><span class="princess">Meme:</span> YOUR HIGHNESS! YOU'RE AWAKE!</p>
+        <p><span class="king">Luxow:</span> And you were here the whole time?</p>
+        <p><span class="princess">Meme:</span> Of course I was!</p>
+      </div>
+      <p>Luxow smiled. He still had no idea who she really was.</p>
+    </section>
+
+    <section class="chapter" id="ch8">
+      <h2>CHAPTER 08: A SECRET STILL HIDING</h2>
+      <p>Outside the royal chamber, a royal spy was standing in the corridor, holding a sealed letter bearing the royal symbol of the enemy kingdom.</p>
+      <p>The spy entered the royal council chamber and bowed before the king's commander.</p>
+      <p><span class="king">Spy:</span> I have discovered the truth about the new servant. She is not who she claims to be.</p>
+      <p>The commander opened the sealed letter. Inside was a royal portrait of Princess Meme. Her mission had been exposed.</p>
+      <mark>"She is the enemy princess. And she entered this palace to kill our king."</mark>
+    </section>
+
+    <section class="chapter" id="ch9">
+      <h2>CHAPTER 09: THE KING DISCOVERS THE TRUTH</h2>
+      <p class="scene">The following evening... Royal Palace, Luxow's private chamber.</p>
+      <p>Luxow was sitting beside the large window. Meme entered carrying a cup of warm tea.</p>
+      <div class="dialogue">
+        <p><span class="king">Luxow:</span> Come here, Meme. Sit beside me.</p>
+        <p><span class="king">Luxow:</span> I just wanted to see your face.</p>
+      </div>
+      <p>Then the royal doors suddenly opened. The commander entered with guards and the royal spy.</p>
+      <div class="dialogue">
+        <p><span class="king">Commander:</span> The girl sitting beside you is not an ordinary servant. Her real identity has been discovered.</p>
+      </div>
+      <p>The commander placed a sealed letter on the table. Luxow opened it and saw Meme's royal portrait.</p>
+      <mark>PRINCESS MEME — DAUGHTER OF THE KINGDOM THAT DECLARED WAR AGAINST LUXOW.</mark>
+      <div class="dialogue">
+        <p><span class="king">Luxow:</span> Meme... tell me this isn't true.</p>
+        <p><span class="princess">Meme:</span> Luxow... I can explain.</p>
+        <p><span class="king">Luxow:</span> Answer me! Are you the enemy princess?</p>
+        <p><span class="princess">Meme:</span> Yes... I am.</p>
+        <p><span class="princess">Meme:</span> Not everything, Luxow. My love for you was never a lie.</p>
+      </div>
+      <p>Luxow lowered his head. A tear rolled down his cheek. For the first time, the cruel king was crying in front of another person.</p>
+      <div class="dialogue">
+        <p><span class="king">Luxow:</span> I have fought thousands of enemies. I have never been afraid of death. But I was afraid of losing you.</p>
+        <p><span class="king">Luxow:</span> I gave you a place in my palace. I trusted you with my life. I even took you to the battlefield, where I almost died protecting you.</p>
+        <p><span class="king">Luxow:</span> And all this time... you were the princess of my enemy?</p>
+      </div>
+      <div class="dialogue">
+        <p><span class="princess">Meme:</span> Luxow, please listen to me. I know I made terrible mistakes. I know I lied to you. But I never planned to fall in love with you.</p>
+        <p><span class="princess">Meme:</span> I came to destroy you. But everything changed. Every time you smiled at me, I forgot why I had come here.</p>
+        <p><span class="princess">Meme:</span> And when you were lying unconscious for three days, I realised that I couldn't live without you.</p>
+      </div>
+      <p>Meme couldn't hold back her tears. She stepped closer and gently touched Luxow's face.</p>
+      <div class="dialogue">
+        <p><span class="princess">Meme:</span> Don't trust the princess who entered your palace. But please give one chance to the girl who fell in love with you.</p>
+        <p><span class="princess">Meme:</span> I don't want your throne or your kingdom. I just want the man who told me I didn't need to be afraid of him.</p>
+      </div>
+      <p>Luxow looked into her eyes and gently pulled her into an embrace. But outside the chamber, a secret message had already reached the border.</p>
+      <p>Her father had learned that Princess Meme was inside Luxow's palace.</p>
+      <p class="scene">Meanwhile, far away in the enemy kingdom...</p>
+      <div class="dialogue">
+        <p><span class="king">Enemy King:</span> Prepare my army. My daughter is coming home. And if Luxow refuses to return her, I will burn his entire kingdom to the ground.</p>
+      </div>
+      <p class="ending">🖤 TO BE CONTINUED... ❤️<br>THE LOVE OF A KING.<br>THE BETRAYAL OF A PRINCESS.<br>AND A WAR THAT WILL CHANGE EVERYTHING.</p>
+    </section>
+
+    <div class="controls">
+      <button onclick="previousChapter()">← Previous Chapter</button>
+      <button onclick="nextChapter()">Next Chapter →</button>
+    </div>
+  </main>
+
+  <footer>
+    <h3>THE CRUEL KING &amp; THE ENEMY PRINCESS</h3>
+    <p>A Royal Fantasy Novel</p>
+    <p>Love can conquer kingdoms... but can it survive betrayal?</p>
+    <p>© 2026 | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    window.addEventListener("scroll", () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = height > 0 ? (window.scrollY / height) * 100 : 0;
+      document.getElementById("progress").style.width = progress + "%";
+    });
+
+    const chapters = ["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9"];
+    let current = 0;
+
+    function nextChapter() {
+      if (current < chapters.length - 1) {
+        current++;
+        document.getElementById(chapters[current]).scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function previousChapter() {
+      if (current > 0) {
+        current--;
+        document.getElementById(chapters[current]).scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      chapters.forEach((id, index) => {
+        const element = document.getElementById(id);
+        if (element.getBoundingClientRect().top < 250) current = index;
+      });
+    });
+  </script>
+</body>
+</html>
